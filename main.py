@@ -44,6 +44,12 @@ def main():
     # readable at a glance with nothing trailing after it.
     assert ENTRY.count(";") == 1
     assert len(ENTRY.split()) <= 18
+    # The whole joke turns on the Friday-to-Saturday handover, so guard
+    # both days explicitly: deploy on Friday, consequences on Saturday,
+    # each named exactly once so neither beat can blur.
+    assert ENTRY.count("Friday") == 1
+    assert ENTRY.count("Saturday") == 1
+    assert ENTRY.index("Friday") < ENTRY.index("Saturday")
 
     # Write atomically (temporary file, then rename), then read the
     # result back and verify the exact bytes landed, so a truncated or
